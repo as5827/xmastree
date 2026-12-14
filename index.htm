@@ -221,6 +221,24 @@ h1 { word-break: break-word; }
     #webcam-wrapper { width: 74px; height: 56px; bottom: 12px; right: 12px; }
 }
 </style>
+
+<style>
+@font-face {
+    font-family: 'Great Vibes';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./vendor/fonts/great-vibes.woff2') format('woff2');
+}
+#main-title {
+    font-family: 'Great Vibes', 'Cinzel', 'Noto Serif SC', serif !important;
+    font-size: min(11vw, 58px) !important;
+    letter-spacing: 1px !important;
+}
+@media (max-width: 640px) {
+    #main-title { font-size: min(10.2vw, 44px) !important; }
+}
+</style>
 </head>
 <body>
     <script>
@@ -879,7 +897,7 @@ h1 { word-break: break-word; }
 
                 // 亮核推向纯白，边缘保留本色 —— 闪光感的关键
                 vec3 col = mix(vColor, vec3(1.0), pow(core, 4.0) * 0.55);
-                gl_FragColor = vec4(col * (0.55 + core * 0.9), a * 0.27 * uAlpha);
+                gl_FragColor = vec4(col * (0.62 + core * 0.95), a * 0.40 * uAlpha);
             }
         `;
 
@@ -905,29 +923,28 @@ h1 { word-break: break-word; }
 
                 // 梦幻配色：绿是骨架，白/金是闪光，紫粉只做点缀
                 const PAL = {
-                    deep: 0x1b3068,
-                    pine: 0x2c62c8,
-                    mid:  0x4f92f2,
-                    glow: 0xbfe2ff,
-                    warm: 0xf6fbff,
-                    gold: 0x8ccaff,
-                    violet: 0x5fe6f4,
-                    rose: 0xbcdcff
+                    deep: 0x3d63ad,
+                    pine: 0x7aa8ea,
+                    mid:  0xb4d4ff,
+                    glow: 0xe6f2ff,
+                    warm: 0xffffff,
+                    gold: 0xcfe6ff,
+                    violet: 0x9be6ff,
+                    rose: 0xeaf6ff
                 };
 
                 const pickColor = (nearSurface) => {
                     const r = Math.random();
                     if (nearSurface) {
-                        if (r < 0.28) return PAL.mid;
-                        if (r < 0.50) return PAL.pine;
-                        if (r < 0.66) return PAL.warm;
-                        if (r < 0.84) return PAL.gold;
-                        if (r < 0.915) return PAL.glow;
-                        if (r < 0.972) return PAL.violet;
-                        return PAL.rose;
+                        if (r < 0.30) return PAL.warm;
+                        if (r < 0.55) return PAL.glow;
+                        if (r < 0.78) return PAL.gold;
+                        if (r < 0.92) return PAL.mid;
+                        if (r < 0.97) return PAL.rose;
+                        return PAL.violet;
                     }
-                    if (r < 0.45) return PAL.deep;
-                    if (r < 0.85) return PAL.pine;
+                    if (r < 0.30) return PAL.deep;
+                    if (r < 0.70) return PAL.pine;
                     return PAL.mid;
                 };
 
@@ -1006,7 +1023,7 @@ h1 { word-break: break-word; }
                         const a = (k / RIM_PER) * Math.PI * 2 + (Math.random() - 0.5) * 0.03;
                         const rad = rr * (0.965 + Math.random() * 0.075);
                         pos[ri * 3] = Math.cos(a) * rad;
-                        pos[ri * 3 + 1] = yy + (Math.random() - 0.5) * 1.15;
+                        pos[ri * 3 + 1] = yy + (Math.random() - 0.5) * 1.75;
                         pos[ri * 3 + 2] = Math.sin(a) * rad;
 
                         const rr2 = 7 + Math.pow(Math.random(), 1.55) * 21;
@@ -1024,7 +1041,7 @@ h1 { word-break: break-word; }
 
                         const cc = new THREE.Color(k % 3 === 0 ? 0xeaf6ff : 0x9ed0ff);
                         col[ri * 3] = cc.r; col[ri * 3 + 1] = cc.g; col[ri * 3 + 2] = cc.b;
-                        siz[ri] = 1.35 + Math.random() * 1.7;
+                        siz[ri] = 2.0 + Math.random() * 2.1;
                         pha[ri] = Math.random();
                         dly[ri] = Math.random() * 0.5;
                         ri++;
@@ -1521,9 +1538,9 @@ h1 { word-break: break-word; }
                     const kk = Math.min(1, TREE_UNIFORMS.uMorph.value * 1.4);
                     if (introUniforms) {
                         introUniforms.uDraw.value = 1;
-                        introUniforms.uFade.value = 0.38 * (1 - kk);
+                        introUniforms.uFade.value = 0.0 * (1 - kk);
                     }
-                    if (introRingMat) introRingMat.uniforms.uFade.value = 0.55 * (1 - 0.85 * kk);
+                    if (introRingMat) introRingMat.uniforms.uFade.value = 0.0;
                 }
 
                 if (introRingMat) introRingMat.uniforms.uTime.value = t;
@@ -2018,14 +2035,14 @@ h1 { word-break: break-word; }
             const solid = (1 - k) * INTRO.deco;     // 装饰件随开场一起浮现
             TREE_UNIFORMS.uAlpha.value = 1 - 0.06 * k;
 
-            if (ribbonTube) ribbonTube.material.opacity = 0.20 * solid;
-            if (ribbonDots) ribbonDots.material.opacity = 0.60 * solid;
+            if (ribbonTube) ribbonTube.material.opacity = 0.03 * solid;
+            if (ribbonDots) ribbonDots.material.opacity = 0.10 * solid;
             if (innerGlowSprite) innerGlowSprite.material.opacity = 0.10 * solid;
             if (innerGlowSprite2) innerGlowSprite2.material.opacity = 0.07 * solid;
             if (baubleGroup) {
                 baubleMats[0].opacity = solid;
                 baubleMats[1].opacity = solid;
-                baubleGroup.visible = solid > 0.03;
+                baubleGroup.visible = false;
             }
 
             // 烟花
