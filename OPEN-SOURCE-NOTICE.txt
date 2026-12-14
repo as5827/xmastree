@@ -1,0 +1,46 @@
+本应用（圣诞快乐 · 粉色版）的开源致谢与许可
+======================================================================
+
+一、场景代码
+----------------------------------------------------------------------
+本应用内置的 3D 圣诞树页面来自开源项目：
+
+    一树星光 (Starlit Christmas Tree)
+    https://github.com/wangxj26/starlit-christmas-tree
+    Copyright 2026 wangxj26
+    许可：Apache License 2.0
+
+本项目为「鎏金」版本（dream-gold.html）的二次修改，改动如下：
+
+    1. 配色由暖金改为粉／玫瑰／洋红系（夜空、粒子、挂饰、灯带、泛光）
+    2. 标题、祝福语、提示语全部改为中文
+    3. 跳过摄像头授权与设置页，直接进入场景（仅触屏交互）
+    4. 移除手势识别模块（vendor/mediapipe 与模型文件），不申请任何权限
+    5. 打包为离线 APK，由 WebView 通过虚拟源加载本地资源
+
+上游声明：本作品基于以下开源项目二次开发，遵循 Apache License 2.0：
+
+    手势交互圣诞树 (christmas-tree-generated-by-gemini-3)
+    https://github.com/echoezy9527/christmas-tree-generated-by-gemini-3
+    许可：Apache License 2.0
+
+二、第三方组件
+----------------------------------------------------------------------
+    three.js                MIT License            见 vendor/three/LICENSE
+    Cinzel 字体             SIL Open Font License 1.1
+
+三、Apache License 2.0
+----------------------------------------------------------------------
+完整许可全文见：https://www.apache.org/licenses/LICENSE-2.0
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
