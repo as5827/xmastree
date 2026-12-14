@@ -2116,28 +2116,37 @@ h1 { word-break: break-word; }
             });
         })();
     </script>
-    <!-- 3D 模块看门狗：老系统不支持 ES Module / importmap 时会静默失败，这里兜底提示 -->
+    <!-- 看门狗：能力不足或加载超时就自动切到 2D 兼容版 -->
     <script>
     (function () {
-        var shown = null, ticks = 0;
+        var done = false;
+        function toFallback() {
+            if (done) return;
+            done = true;
+            try { location.replace('2d.html' + location.search); } catch (e) {}
+        }
+        // 1) 能力检测：ES Module + WebGL2（three.js r160 必须要 WebGL2）
+        var esm = ('noModule' in HTMLScriptElement.prototype);
+        var gl2 = false;
+        try {
+            var testCanvas = document.createElement('canvas');
+            gl2 = !!(window.WebGL2RenderingContext && testCanvas.getContext('webgl2'));
+        } catch (e) { gl2 = false; }
+
+        if (!esm || !gl2) { toFallback(); return; }
+
+        // 2) 等 3D 模块启动：10 秒还没起来就切 2D 版
+        var ticks = 0;
         var timer = setInterval(function () {
             ticks++;
-            if (window.startThreeEngine || window.__threeFailed) {
-                if (shown) { shown.remove(); shown = null; }
-                clearInterval(timer);
+            if (done) { clearInterval(timer); return; }
+            if (window.startThreeEngine) {
+                // 模块已在跑；若初始化抛错（__threeFailed），同样切 2D
+                if (window.__threeFailed) { clearInterval(timer); toFallback(); }
+                else if (ticks > 4) { clearInterval(timer); }
                 return;
             }
-            if (ticks >= 16 && !shown) {
-                shown = document.createElement('div');
-                shown.style.cssText = 'position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:#0b0805;padding:24px;font-family:"Microsoft YaHei",system-ui,sans-serif;';
-                shown.innerHTML = '<div style="max-width:520px;padding:30px 32px;border-radius:14px;border:1px solid rgba(240,200,130,.3);background:rgba(24,17,10,.94);color:#a99f8d;font-size:14px;line-height:1.95">'
-                    + '<div style="color:#f3e6cd;font-size:19px;margin-bottom:14px">三维引擎没有启动</div>'
-                    + '<p>页面已经加载，但浏览器没能运行 3D 模块。最常见的原因是<b style="color:#e8d9bd">系统或微信版本过旧</b>，不支持 ES Module 或 WebGL。</p>'
-                    + '<p>建议：<b style="color:#e8d9bd">用 Safari 打开这个网址</b>，或把 iOS 升到 15 以上、微信更新到最新版。</p>'
-                    + '<p style="color:#7d7466;font-size:12.5px;margin-bottom:0">如果仍然不行，请截图发我，我按机型再适配。</p>'
-                    + '</div>';
-                document.body.appendChild(shown);
-            }
+            if (ticks >= 20) { clearInterval(timer); toFallback(); }
         }, 500);
     })();
     </script>
