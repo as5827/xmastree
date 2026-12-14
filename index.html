@@ -1273,11 +1273,11 @@ h1 { word-break: break-word; }
             const vFov = THREE.MathUtils.degToRad(camera.fov);
             const aspect = window.innerWidth / window.innerHeight;
             const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
-            const H = CONFIG.particles.treeHeight + 10;
+            const H = CONFIG.particles.treeHeight + 16;
             const W = CONFIG.particles.treeRadius * 2 + 7;
             const dH = (H / 2) / Math.tan(vFov / 2);
             const dW = (W / 2) / Math.tan(hFov / 2);
-            camera.position.z = Math.max(50, dH, dW);
+            camera.position.z = Math.max(55, dH, dW);
         }
 
 
@@ -1574,7 +1574,7 @@ h1 { word-break: break-word; }
             scene.fog = new THREE.FogExp2(0x02050f, 0.0045);
 
             camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 1200);
-            camera.position.set(0, 2, CONFIG.camera.z);
+            camera.position.set(0, 0.4, CONFIG.camera.z);
             fitCamera();
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
@@ -2078,7 +2078,7 @@ h1 { word-break: break-word; }
 
             // 相机极轻的呼吸，制造"镜头活着"的梦幻感
             camera.position.x = Math.sin(t * 0.17) * 0.7;
-            camera.position.y = 2 + Math.sin(t * 0.23) * 0.38;
+            camera.position.y = 0.4 + Math.sin(t * 0.23) * 0.30;
 
             // 星星呼吸（散开时一起化掉，否则会剩一颗星悬在空中很出戏）
             if (starSprite) {
